@@ -172,6 +172,23 @@ config SAMPLE_RUST_SOC
 
 	  If unsure, say N.
 
+config SAMPLE_RUST_CILUX
+	tristate "Cilux debugfs and netlink harness"
+	depends on DEBUG_FS
+	depends on NET
+	depends on FTRACE
+	help
+	  This option builds the Cilux research harness sample module.
+
+	  The module exposes debugfs state under /sys/kernel/debug/cilux,
+	  subscribes to a curated set of kernel tracepoints, and provides a
+	  Generic Netlink control path for trace-mask updates and buffer clears.
+
+	  To compile this as a module, choose M here:
+	  the module will be called rust_cilux.
+
+	  If unsure, say N.
+
 config SAMPLE_RUST_HOSTPROGS
 	bool "Host programs"
 	help
